@@ -511,13 +511,11 @@ def detection_score(content, sol, iou_threshold=0.5, alpha=0.7, beta=0.0, gamma=
         # Record matching results
         try:
             pred_label = pred_boxes[max_pred_idx]["label"].lower()
-        except:
-            pred_box = ""
-        try:
             gt_label = gt_boxes[max_gt_idx]["label"].lower()
-        except:
-            gt_label = ""
-        label_correct = (pred_label == gt_label)
+        except (KeyError, TypeError, AttributeError):
+            label_correct = False
+        else:
+            label_correct = bool(pred_label.strip()) and pred_label == gt_label
         
         if label_correct:
             matches.append({
